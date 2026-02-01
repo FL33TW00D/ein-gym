@@ -66,6 +66,7 @@ def attn_scores():
     # bhsqd @ bhdsk -> bhsqsk
     #
     scores = np.einsum("bhqd,bhkd->bhqk", q, k)
+    # NOTE: no softmax because this is just for einsum practice
     matches = np.allclose(scores, np.matmul(q, k.transpose(0, 1, 3, 2)))
     print(f"scores matches: {matches}")
 
@@ -83,6 +84,7 @@ def attn_full():
 
     scores = np.einsum("bhqd,bhkd->bhqk", q, k)
 
+    # NOTE: no softmax because this is just for einsum practice
     # now we have scores, matmul them with v # BHSQSK @ BHSKD
     o = np.einsum("bhqk,bhkd -> bhqd", scores, v)
 
@@ -152,6 +154,7 @@ def grouped_query_attention():
     # [B,KVH,HPG,S,D] @ [B,KVH,1,D,S] ->
 
     scores = np.einsum("bkgsd,bktd->bkgst", q.reshape((B, KVH, HPG, S, D)), k)
+    # NOTE: no softmax because this is just for einsum practice
     o = np.einsum("bkgst,bktd -> bkgsd", scores, v).reshape((B, H, S, D))
 
     # For the non einsum version, we do np.repeat, which is bad, memory usage
